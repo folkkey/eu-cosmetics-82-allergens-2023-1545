@@ -1,16 +1,44 @@
-# EU Cosmetics 82 Fragrance Allergens Dataset (Commission Regulation (EU) 2023/1545)
+# EU Cosmetics 82 Fragrance Allergens Dataset & Python LIMS CLI (Commission Regulation (EU) 2023/1545)
 
-Open, machine-readable JSON & CSV dataset of all **82 Annex III fragrance allergen labeling entries** under **Commission Regulation (EU) 2023/1545** (amending Regulation (EC) No 1223/2009), maintained by **[InciShield](https://inci.novaerp.vn/)**.
+[![PyPI CLI](https://img.shields.io/pypi/v/incishield?logo=pypi&label=pypi%3A%20incishield)](https://pypi.org/project/incishield/)
+[![GitHub Release](https://img.shields.io/github/v/release/folkkey/eu-cosmetics-82-allergens-2023-1545?logo=github)](https://github.com/folkkey/eu-cosmetics-82-allergens-2023-1545/releases)
+[![EU Regulation](https://img.shields.io/badge/EU%20Reg-2023%2F1545-059669)](https://inci.novaerp.vn/)
+[![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen)](#python-lims-cli--library-incishield-on-pypi)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+
+Open, machine-readable JSON & CSV dataset of all **82 Annex III fragrance allergen labeling entries** under **Commission Regulation (EU) 2023/1545** (amending Regulation (EC) No 1223/2009) and companion zero-dependency Python LIMS CLI ([`incishield` on PyPI](https://pypi.org/project/incishield/)), maintained by **[InciShield](https://inci.novaerp.vn/)**.
 
 ## Free Browser-Local Compliance Tools (Zero Formula Upload)
 
 Your cosmetic formulations and supplier SDS sheets never leave your browser RAM or local `IndexedDB`:
 
 - **[82-Allergen Calculator & INCI Label Generator](https://inci.novaerp.vn/)** — Exact `%raw × %allergen / 100` math, automatic Annex III grouping summation, Leave-On (`0.001%` / 10 ppm) vs Rinse-Off (`0.01%` / 100 ppm) checks, and PIF Annex III CSV export.
+- **[Essential Oil 82-Allergen Breakdown Calculator](https://inci.novaerp.vn/essential-oil-allergen-calculator/)** — Model natural essential oil dosages (Lavender, Sweet/Bitter Orange, Bergamot, Lemon, Peppermint, Tea Tree, Ylang-Ylang, Clove, Rose, Eucalyptus, Pine) with dual whole-extract + constituent terpene Annex III disclosure checks.
+- **[PIF Annex III Allergen Declaration Generator](https://inci.novaerp.vn/pif-allergen-declaration-generator/)** — Generate Responsible Person & Safety Assessor CPSR/PIF Annex III allergen declaration tables and Art. 19(1)(g) compliant on-pack INCI ingredient blocks locally in browser RAM.
 - **[Browser-Local Formula Vault (IndexedDB)](https://inci.novaerp.vn/vault/)** — Store cosmetic formulas privately in local browser storage with JSON backup/restore.
 - **[EU 2026–2028 Deadlines Timeline](https://inci.novaerp.vn/timeline-2026-2028/)** — **July 31, 2026** (placing on EU market — already in force) & **July 31, 2028** (final shelf withdrawal).
-- **[Compliance Playbooks (~9,200 words)](https://inci.novaerp.vn/guides/)** — Worked math for Lavender/Citrus/Pinene grouping rules, PIF checklists, and EU GPSR (Reg 2023/988).
+- **[Compliance Playbooks (~9,200 words)](https://inci.novaerp.vn/guides/)** & **[LIMS Grouping Engineering Guide](https://folkkey.github.io/eu-2023-1545-82-fragrance-allergens-lims-guide/)** — Worked math for Lavender/Citrus/Pinene grouping rules, PIF checklists, and EU GPSR (Reg 2023/988).
 - **6-Language Substance Pages (498 pages):** [English](https://inci.novaerp.vn/en/) · [Français](https://inci.novaerp.vn/fr/) · [Deutsch](https://inci.novaerp.vn/de/) · [Español](https://inci.novaerp.vn/es/) · [Italiano](https://inci.novaerp.vn/it/) · [日本語](https://inci.novaerp.vn/ja/)
+
+## Python LIMS CLI & Library (`incishield` on PyPI)
+
+Zero-dependency Python 3.9+ standard-library CLI embedding all 82 Annex III entries, isomer/botanical grouping aggregation (`Citral`, `Pinene`, `Rose Ketones`, `Terpineol`, `Camphor`, `Santalol`, `Citrus Aurantium Peel Oil`, `Lavandula Oil/Extract`, etc.), banned legacy `HICC / Lyral` detection, and JSON output for CI/PLM/LIMS pipelines.
+
+Package on PyPI: **[https://pypi.org/project/incishield/](https://pypi.org/project/incishield/)**
+
+```bash
+# Run instantly with uvx (Astral uv) or pipx — zero dependencies
+uvx incishield --product-type leave-on --formula "Aqua:85, Glycerin:5, Limonene:0.0025, Menthol:0.0015"
+
+# Or install locally via pip
+pip install incishield
+
+# Leave-on facial serum audit (strict > 0.001% / 10 ppm threshold)
+incishield --product-type leave-on --formula "Aqua:85, Glycerin:5, Niacinamide:4, Parfum:0.3, Limonene:0.0025, Menthol:0.0015"
+
+# Rinse-off cleanser audit (strict > 0.01% / 100 ppm threshold) with JSON output
+incishield --product-type rinse-off --formula "Aqua:82, Coco-Glucoside:12, Glycerin:4, Limonene:0.015, Citral:0.004" --json
+```
 
 ## Files Included
 
